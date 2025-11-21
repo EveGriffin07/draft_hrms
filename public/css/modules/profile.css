@@ -1,0 +1,68 @@
+/* ==============================
+   HR PROFILE MODULE
+============================== */
+
+.profile-wrapper {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.profile-left .profile-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
+
+.avatar-box {
+  text-align: center;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-name {
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.profile-role {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.profile-stats .stat {
+  text-align: center;
+}
+
+.stat .num {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.stat .label {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.profile-right .form-card {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
