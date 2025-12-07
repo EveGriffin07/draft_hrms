@@ -1,44 +1,80 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 
-// Default redirect
+/*
+|--------------------------------------------------------------------------
+| AUTH ROUTES
+|--------------------------------------------------------------------------
+*/
+
+// Default page → redirect to login
 Route::get('/', function () {
-    return redirect('/dashboard');
+    return redirect()->route('login');
 });
 
-// ===========================
-// HRMS ADMIN ROUTES
-// ===========================
-Route::prefix('admin')->group(function () {
+// LOGIN
+Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
 
-     Route::get('/dashboard', function () {
+// REGISTER
+Route::get('/register', [RegisterController::class, 'showRegisterForm'])->name('register');
+Route::post('/register', [RegisterController::class, 'register'])->name('register.submit');
+
+// FORGOT PASSWORD (UI only)
+Route::get('/forgot-password', function () {
+    return view('auth.forgot');
+})->name('forgot');
+
+// LOGOUT
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+
+/*
+|--------------------------------------------------------------------------
+| ADMIN ROUTES
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('admin')->middleware('auth')->group(function () {
+
+    // Dashboard
+    Route::get('/dashboard', function () {
         return view('admin.dashboard_dashboard');
     })->name('admin.dashboard');
 
-    // Dashboard > Announcements (List)
+    // Announcements
     Route::get('/dashboard/announcement/view', function () {
         return view('admin.dashboard_view');
     })->name('admin.dashboard.announcement.view');
 
-    // Add Announcement Form
     Route::get('/dashboard/announcement/add', function () {
         return view('admin.dashboard_add');
     })->name('admin.dashboard.announcement.add');
 
-    Route::get('/admin/dashboard/announcement/detail', function () {
-    return view('admin.dashboard_detail');
-})->name('admin.dashboard.announcement.detail');
+    Route::get('/dashboard/announcement/detail', function () {
+        return view('admin.dashboard_detail');
+    })->name('admin.dashboard.announcement.detail');
 
-Route::get('/admin/profile', function () {
-    return view('admin.profile');
-})->name('admin.profile');
+    // ⭐ AI Assistant (fixed)
+    Route::get('/assistant', function () {
+        return view('admin.assistant');   // Path: resources/views/admin/assistant.blade.php
+    })->name('admin.assistant');
 
 
-    // ----------------------------
-    // Recruitment Module
-    // ----------------------------
+    // Profile
+    Route::get('/profile', function () {
+        return view('admin.profile');
+    })->name('admin.profile');
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Recruitment
+    |--------------------------------------------------------------------------
+    */
     Route::get('/recruitment', function () {
         return view('admin.recruitment_admin');
     })->name('admin.recruitment');
@@ -52,9 +88,11 @@ Route::get('/admin/profile', function () {
     })->name('admin.recruitment.applicants');
 
 
-    // ----------------------------
-    // Performance Appraisal Module
-    // ----------------------------
+    /*
+    |--------------------------------------------------------------------------
+    | Appraisal
+    |--------------------------------------------------------------------------
+    */
     Route::get('/appraisal', function () {
         return view('admin.appraisal_admin');
     })->name('admin.appraisal');
@@ -68,21 +106,19 @@ Route::get('/admin/profile', function () {
     })->name('admin.appraisal.reviews');
 
     Route::get('/appraisal/employee-kpis', function () {
-    return view('admin.appraisal_kpi_employee');
-});
+        return view('admin.appraisal_kpi_employee');
+    })->name('admin.appraisal.employee-kpis');
 
-Route::get('/appraisal_employee-kpi-list', function () {
-    return view('admin.appraisal_kpi_employee_list');
-});
-
-
+    Route::get('/appraisal/employee-kpi-list', function () {
+        return view('admin.appraisal_kpi_employee_list');
+    })->name('admin.appraisal.employee-kpi-list');
 
 
-
-
-    // ----------------------------
-    // Training & Learning Module
-    // ----------------------------
+    /*
+    |--------------------------------------------------------------------------
+    | Training
+    |--------------------------------------------------------------------------
+    */
     Route::get('/training', function () {
         return view('admin.training_admin');
     })->name('admin.training');
@@ -92,9 +128,11 @@ Route::get('/appraisal_employee-kpi-list', function () {
     })->name('admin.training.add');
 
 
-    // ----------------------------
-    // Onboarding Module
-    // ----------------------------
+    /*
+    |--------------------------------------------------------------------------
+    | Onboarding
+    |--------------------------------------------------------------------------
+    */
     Route::get('/onboarding', function () {
         return view('admin.onboarding_admin');
     })->name('admin.onboarding');
@@ -104,21 +142,33 @@ Route::get('/appraisal_employee-kpi-list', function () {
     })->name('admin.onboarding.add');
 });
 
-Route::get('/login', function () {
-    return view('auth.login');
-})->name('login');
+Route::prefix('applicant')->middleware('auth')->group(function () {
 
-Route::get('/register', function () {
-    return view('auth.register');
-})->name('register');
+    Route::get('/jobs', function () {
+        return view('applicant.jobs');
+    })->name('applicant.jobs');
 
-Route::get('/forgot-password', function () {
-    return view('auth.forgot');
-})->name('forgot');
+    Route::get('/applications', function () {
+        return view('applicant.applications');
+    })->name('applicant.applications');
+
+    Route::get('job-details', function () {
+    return view('applicant.job_details');
+})->name('job.details');
+
+Route::get('apply', function () {
+        return view('applicant.job_apply');
+    })->name('applicant.apply');
+
+    Route::get('applications', function () {
+    return view('applicant.applications');
+})->name('applicant.applications');
+
+Route::get('profile', function () {
+    return view('applicant.profile');
+})->name('applicant.profile');
 
 
+});
 
-// Route::prefix('admin')->middleware(['auth', 'isAdmin'])->group(function () {
-  //  Route::get('/dashboard', [AdminDashboardController::class, 'index'])
-    //    ->name('admin.dashboard');
-//}); 
+

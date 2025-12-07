@@ -1,110 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Forgot Password - HRMS</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ asset('css/hrms.css') }}">
-
-  <style>
-    body {
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-
-    .auth-card {
-      width: 420px;
-      background: white;
-      padding: 35px 30px;
-      border-radius: 15px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
-    }
-
-    .auth-title {
-      text-align: center;
-      margin-bottom: 8px;
-      font-weight: 600;
-      color: #1e3a8a;
-    }
-
-    .auth-card p {
-      color: #6b7280;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    .auth-input {
-      width: 100%;
-      margin-bottom: 15px;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid #d1d5db;
-      background: #f9fafb;
-      font-size: 14px;
-    }
-
-    .auth-input:focus {
-      border-color: #2563eb;
-      background: #fff;
-      outline: none;
-      box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
-    }
-
-    .auth-btn {
-      width: 100%;
-      padding: 12px;
-      background: #2563eb;
-      border: none;
-      border-radius: 8px;
-      color: white;
-      font-weight: 500;
-      cursor: pointer;
-      transition: 0.2s;
-      margin-top: 10px;
-    }
-
-    .auth-btn:hover {
-      background: #1d4ed8;
-    }
-
-    .auth-footer {
-      text-align: center;
-      margin-top: 15px;
-      font-size: 14px;
-      color: white;
-    }
-
-    .auth-footer a {
-      color: white;
-      font-weight: 500;
-    }
-  </style>
-
+    <meta charset="UTF-8">
+    <title>Forgot Password – HRMS</title>
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
 </head>
+<body class="auth-page">
 
-<body>
+<div class="auth-card">
+    <div class="auth-header">
+        <h1 class="auth-title">Forgot your password?</h1>
+        <p class="auth-subtitle">Enter your email and we’ll send reset instructions.</p>
+    </div>
 
-  <div class="auth-card">
+    @if (session('status'))
+        <div class="auth-alert auth-alert-success">
+            {{ session('status') }}
+        </div>
+    @endif
 
-    <h2 class="auth-title">Forgot Password</h2>
-    <p>Enter your email to receive a reset link.</p>
+    @if ($errors->any())
+        <div class="auth-alert auth-alert-error">
+            {{ $errors->first() }}
+        </div>
+    @endif
 
-    <form action="#" method="POST">
+    <form class="auth-form" method="POST" action="#">
+        @csrf
 
-      <input type="email" placeholder="Email Address" class="auth-input">
+        <div class="form-group">
+            <label class="form-label" for="email">Email address</label>
+            <input
+                id="email"
+                type="email"
+                name="email"
+                class="form-input"
+                required
+            >
+        </div>
 
-      <button type="submit" class="auth-btn">
-        Send Reset Link
-      </button>
-
+        <button type="submit" class="auth-button">
+            Send reset link
+        </button>
     </form>
 
-  </div>
+    <div class="auth-footer">
+        <a href="{{ route('login') }}">Back to sign in</a>
+    </div>
+</div>
 
 </body>
 </html>
