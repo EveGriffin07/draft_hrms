@@ -80,6 +80,21 @@
         </ul>
     </div>
 
+    {{-- REPORTS (NEW) --}}
+    <div class="sidebar-group {{ request()->is('admin/reports') ? 'open' : '' }}">
+        <a href="#" class="sidebar-toggle">
+            <div class="left">
+                <i class="fa-solid fa-file-contract"></i>
+                <span>Reports</span>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+        </a>
+
+        <ul class="submenu">
+            <li><a href="{{ route('admin.reports.dashboard') }}">Central Report Dashboard</a></li>
+        </ul>
+    </div>
+
     <hr class="sidebar-divider">
 
     {{-- PROFILE --}}
@@ -96,20 +111,18 @@
     </div>
 
     {{-- LOGOUT --}}
-<div class="sidebar-main-item">
-    <a href="#" class="logout-link" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-        <div class="left">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            <span>Logout</span>
-        </div>
-    </a>
-</div>
-
+    <div class="sidebar-main-item">
+        <a href="#" class="logout-link" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+            <div class="left">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </div>
+        </a>
+    </div>
 
     <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
-    @csrf
-</form>
-
+        @csrf
+    </form>
 
 </aside>
 
@@ -121,18 +134,17 @@ document.addEventListener("DOMContentLoaded", function () {
     groups.forEach(group => {
         const toggle = group.querySelector(".sidebar-toggle");
 
-        toggle.addEventListener("click", function(e) {
+        if (toggle) {
+            toggle.addEventListener("click", function(e) {
+                e.preventDefault();
 
-            e.preventDefault(); // Stop navigation
+                groups.forEach(g => {
+                    if (g !== group) g.classList.remove("open");
+                });
 
-            // CLOSE all other menus
-            groups.forEach(g => {
-                if (g !== group) g.classList.remove("open");
+                group.classList.toggle("open");
             });
-
-            // OPEN this one
-            group.classList.toggle("open");
-        });
+        }
     });
 
 });

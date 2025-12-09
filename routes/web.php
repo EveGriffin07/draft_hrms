@@ -127,7 +127,9 @@ Route::prefix('admin')->middleware('auth')->group(function () {
         return view('admin.training_add');
     })->name('admin.training.add');
 
-
+    Route::get('/reports', function () {
+        return view('admin.reports');   // <-- your tabs report page
+    })->name('admin.reports.dashboard');
     /*
     |--------------------------------------------------------------------------
     | Onboarding
