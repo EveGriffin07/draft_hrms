@@ -8,7 +8,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <link rel="stylesheet" href="{{ asset('css/hrms.css') }}">
-
 </head>
 <body>
   <header>
@@ -18,6 +17,7 @@
 
   <div class="container">
     @include('admin.layout.sidebar')
+
     <main>
       <div class="breadcrumb">Home > Training > Add Training Program</div>
       <h2>Add Training Program</h2>
@@ -69,14 +69,30 @@
             </select>
           </div>
 
+          {{-- NEW: Training Location --}}
+          <div class="form-group">
+            <label for="location">Training Location <span>*</span></label>
+            <input
+              type="text"
+              id="location"
+              name="location"
+              placeholder="e.g., HR Training Room 1, Kuala Lumpur or Zoom / MS Teams"
+              required
+            >
+          </div>
+
           <div class="form-group full-width">
             <label for="description">Training Description</label>
             <textarea id="description" name="description" rows="4" placeholder="Enter brief description of training objectives"></textarea>
           </div>
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Training</button>
-            <a href="{{ route('admin.training') }}" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Back to Training</a>
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-floppy-disk"></i> Save Training
+            </button>
+            <a href="{{ route('admin.training') }}" class="btn btn-secondary">
+              <i class="fa-solid fa-arrow-left"></i> Back to Training
+            </a>
           </div>
         </form>
       </div>
@@ -85,19 +101,6 @@
     </main>
   </div>
 
-  <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const groups = document.querySelectorAll('.sidebar-group');
-    groups.forEach(group => {
-      const toggle = group.querySelector('.sidebar-toggle');
-      if (!toggle) return;
-      toggle.addEventListener('click', function (e) {
-        e.preventDefault();
-        groups.forEach(g => { if (g !== group) g.classList.remove('open'); });
-        group.classList.toggle('open');
-      });
-    });
-  });
-  </script>
+
 </body>
 </html>

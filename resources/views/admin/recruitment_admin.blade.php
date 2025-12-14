@@ -80,30 +80,7 @@
     </main>
   </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  const groups = document.querySelectorAll('.sidebar-group');
 
-  groups.forEach(group => {
-    const toggle = group.querySelector('.sidebar-toggle');
-    if (!toggle) return;
-
-    toggle.addEventListener('click', function (e) {
-      e.preventDefault();
-
-      // Close all other groups
-      groups.forEach(g => {
-        if (g !== group) {
-          g.classList.remove('open');
-        }
-      });
-
-      // Toggle current group
-      group.classList.toggle('open');
-    });
-  });
-});
-</script>
 
 </body>
 </html>

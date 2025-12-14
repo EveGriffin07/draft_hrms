@@ -106,12 +106,18 @@ Route::prefix('admin')->middleware('auth')->group(function () {
     })->name('admin.appraisal.reviews');
 
     Route::get('/appraisal/employee-kpis', function () {
-        return view('admin.appraisal_kpi_employee');
-    })->name('admin.appraisal.employee-kpis');
+    return view('admin.appraisal_kpi_employee');
+})->name('admin.appraisal.employee-kpis');
 
     Route::get('/appraisal/employee-kpi-list', function () {
         return view('admin.appraisal_kpi_employee_list');
     })->name('admin.appraisal.employee-kpi-list');
+
+    Route::view(
+  '/admin/appraisal/department-kpi',
+  'admin.appraisal_department_kpi'
+)->name('admin.appraisal.department-kpi');
+
 
 
     /*
@@ -130,6 +136,10 @@ Route::prefix('admin')->middleware('auth')->group(function () {
     Route::get('/reports', function () {
         return view('admin.reports');   // <-- your tabs report page
     })->name('admin.reports.dashboard');
+
+    Route::get('/training/show', function () {
+    return view('admin.training_show'); // resources/views/admin/training_show.blade.php
+})->name('admin.training.show');
     /*
     |--------------------------------------------------------------------------
     | Onboarding
@@ -142,6 +152,17 @@ Route::prefix('admin')->middleware('auth')->group(function () {
     Route::get('/onboarding/add', function () {
         return view('admin.onboarding_add');
     })->name('admin.onboarding.add');
+
+    Route::get('/onboarding/checklist', function () {
+    return view('admin.onboarding_checklist');
+})->name('admin.onboarding.checklist');
+
+
+   Route::get('/admin/recruitment/applicant-details', function () {
+    // UI-only for now, later you can pass real data
+    return view('admin.applicants_show');
+})->name('admin.applicants.show');
+
 });
 
 Route::prefix('applicant')->middleware('auth')->group(function () {

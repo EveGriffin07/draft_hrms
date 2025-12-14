@@ -59,6 +59,12 @@
             <input type="number" id="score" name="score" min="0" max="100" placeholder="Enter percentage score" required>
           </div>
 
+          <small class="field-help">
+    This value will be shown as <strong>Performance Score (%)</strong>
+    in the Employee KPI Records and Appraisal Reports.
+</small>
+
+<p></p>
           <div class="form-group">
             <label for="rating">Rating <span>*</span></label>
             <select id="rating" name="rating" required>
@@ -87,19 +93,5 @@
     </main>
   </div>
 
-  <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const groups = document.querySelectorAll('.sidebar-group');
-    groups.forEach(group => {
-      const toggle = group.querySelector('.sidebar-toggle');
-      if (!toggle) return;
-      toggle.addEventListener('click', function (e) {
-        e.preventDefault();
-        groups.forEach(g => { if (g !== group) g.classList.remove('open'); });
-        group.classList.toggle('open');
-      });
-    });
-  });
-  </script>
 </body>
 </html>

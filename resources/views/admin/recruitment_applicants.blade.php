@@ -45,7 +45,9 @@
               <td>aisyah@example.com</td>
               <td>012-3456789</td>
               <td>Shortlisted</td>
-              <td><button class="btn btn-primary">View Details</button></td>
+              <td><a href="{{ route('admin.applicants.show') }}" class="btn btn-primary">
+                  View Details
+                </a></td>
             </tr>
             <tr>
               <td>Daniel Lee</td>
@@ -73,19 +75,6 @@
     </main>
   </div>
 
-  <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const groups = document.querySelectorAll('.sidebar-group');
-    groups.forEach(group => {
-      const toggle = group.querySelector('.sidebar-toggle');
-      if (!toggle) return;
-      toggle.addEventListener('click', function (e) {
-        e.preventDefault();
-        groups.forEach(g => { if (g !== group) g.classList.remove('open'); });
-        group.classList.toggle('open');
-      });
-    });
-  });
-  </script>
+ 
 </body>
 </html>

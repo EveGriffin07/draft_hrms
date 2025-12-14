@@ -62,9 +62,10 @@
           <td>EMP0021</td>
           <td>3</td>
           <td>
-            <a href="/admin/appraisal_employee-kpis#" class="btn btn-primary btn-small">
-              <i class="fa-solid fa-chart-line"></i> View KPI
-            </a>
+            <a href="{{ route('admin.appraisal.employee-kpis') }}" class="btn btn-primary btn-small">
+              <i class="fa-solid fa-chart-line"></i>
+    View KPI
+</a>
           </td>
         </tr>
 

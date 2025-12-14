@@ -38,7 +38,6 @@
 
       <!-- Employee Header Card -->
       <div class="kpi-employee-header">
-
         <h3 class="detail-title">
           <i class="fa-solid fa-user"></i> John Lim (IT Department)
         </h3>
@@ -48,7 +47,6 @@
           <span><i class="fa-solid fa-briefcase"></i> Position: Software Engineer</span>
           <span><i class="fa-solid fa-building"></i> Department: IT</span>
         </div>
-
       </div>
 
       <!-- KPI Table -->
@@ -65,7 +63,7 @@
               <th>Target Value</th>
               <th>Type</th>
               <th>Status</th>
-              <th>Review Score</th>
+              <th>Performance Score</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -83,10 +81,7 @@
               <td>–</td>
               <td>
                 <div class="kpi-actions">
-                  <button class="kpi-btn-small kpi-btn-view">
-                    <i class="fa-solid fa-eye"></i> View
-                  </button>
-                  <button class="kpi-btn-small kpi-btn-review">
+                  <button class="kpi-btn-small kpi-btn-review" type="button">
                     <i class="fa-solid fa-edit"></i> Review
                   </button>
                 </div>
@@ -104,10 +99,7 @@
               <td>–</td>
               <td>
                 <div class="kpi-actions">
-                  <button class="kpi-btn-small kpi-btn-view">
-                    <i class="fa-solid fa-eye"></i> View
-                  </button>
-                  <button class="kpi-btn-small kpi-btn-review">
+                  <button class="kpi-btn-small kpi-btn-review" type="button">
                     <i class="fa-solid fa-edit"></i> Review
                   </button>
                 </div>
@@ -125,10 +117,7 @@
               <td>72%</td>
               <td>
                 <div class="kpi-actions">
-                  <button class="kpi-btn-small kpi-btn-view">
-                    <i class="fa-solid fa-eye"></i> View
-                  </button>
-                  <button class="kpi-btn-small kpi-btn-review">
+                  <button class="kpi-btn-small kpi-btn-review" type="button">
                     <i class="fa-solid fa-edit"></i> Review
                   </button>
                 </div>
@@ -139,11 +128,196 @@
         </table>
       </div>
 
+      <!-- ✅ KPI Review Modal (Same Page) -->
+      <div class="kpi-modal-overlay" id="kpiReviewOverlay" aria-hidden="true">
+        <div class="kpi-modal" role="dialog" aria-modal="true" aria-labelledby="kpiReviewTitle">
+          <div class="kpi-modal-header">
+            <div>
+              <h3 id="kpiReviewTitle">Review KPI</h3>
+              <p>Update score, status and reviewer notes for this KPI.</p>
+            </div>
+            <button class="kpi-modal-close" type="button" id="kpiReviewCloseBtn">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="kpi-modal-body">
+            <div class="kpi-meta-grid">
+              <div class="kpi-meta-item">
+                <span class="label">KPI Title</span>
+                <span class="value" id="metaTitle">—</span>
+              </div>
+              <div class="kpi-meta-item">
+                <span class="label">Target</span>
+                <span class="value" id="metaTarget">—</span>
+              </div>
+              <div class="kpi-meta-item">
+                <span class="label">Type</span>
+                <span class="value" id="metaType">—</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Actual Result / Achievement</label>
+              <textarea id="reviewActual" rows="3" placeholder="Example: Uptime achieved 93% (Jan–Mar)"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Performance Score (%)</label>
+              <input id="reviewScore" type="number" min="0" max="100" placeholder="0 - 100">
+            </div>
+
+            <div class="form-group">
+              <label>Status</label>
+              <select id="reviewStatus">
+                <option>Pending</option>
+                <option>In Progress</option>
+                <option>Under Review</option>
+                <option>Completed</option>
+                <option>Overdue</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Reviewer Comment</label>
+              <textarea id="reviewComment" rows="3" placeholder="Short, factual notes and evidence reference"></textarea>
+            </div>
+          </div>
+
+          <div class="kpi-modal-footer">
+            <button class="btn btn-secondary btn-small" type="button" id="btnCancelReview">
+              Cancel
+            </button>
+
+            <button class="btn btn-secondary btn-small" type="button" id="btnSaveDraft">
+              <i class="fa-solid fa-floppy-disk"></i> Save Draft
+            </button>
+
+            <button class="btn btn-primary btn-small" type="button" id="btnSubmitReview">
+              <i class="fa-solid fa-paper-plane"></i> Submit
+            </button>
+          </div>
+        </div>
+      </div>
+
       <footer>© 2025 Web-Based HRMS. All Rights Reserved.</footer>
 
     </main>
 
   </div>
+
+  <!-- ✅ KPI Review Modal JS -->
+  <script>
+  (function () {
+    const overlay = document.getElementById('kpiReviewOverlay');
+    const closeBtn = document.getElementById('kpiReviewCloseBtn');
+    const cancelBtn = document.getElementById('btnCancelReview');
+
+    const metaTitle = document.getElementById('metaTitle');
+    const metaTarget = document.getElementById('metaTarget');
+    const metaType = document.getElementById('metaType');
+
+    const inpActual = document.getElementById('reviewActual');
+    const inpScore = document.getElementById('reviewScore');
+    const selStatus = document.getElementById('reviewStatus');
+    const inpComment = document.getElementById('reviewComment');
+
+    const btnSave = document.getElementById('btnSaveDraft');
+    const btnSubmit = document.getElementById('btnSubmitReview');
+
+    let activeRow = null;
+
+    function openModal(row) {
+      activeRow = row;
+
+      const title = row.querySelector('.kpi-link')?.textContent?.trim() || '—';
+      const cells = row.querySelectorAll('td');
+
+      const target = cells[1]?.textContent?.trim() || '—';
+      const type = cells[2]?.textContent?.trim() || '—';
+      const statusText = row.querySelector('.kpi-badge')?.textContent?.trim() || 'Pending';
+      const scoreText = cells[4]?.textContent?.trim() || '–';
+
+      metaTitle.textContent = title;
+      metaTarget.textContent = target;
+      metaType.textContent = type;
+
+      // reset form fields
+      inpActual.value = '';
+      inpComment.value = '';
+
+      // prefill score if exists
+      inpScore.value = (scoreText !== '–' && scoreText !== '—') ? parseInt(scoreText, 10) : '';
+
+      // prefill status
+      selStatus.value = ['Pending','In Progress','Under Review','Completed','Overdue'].includes(statusText)
+        ? statusText
+        : 'Pending';
+
+      overlay.classList.add('show');
+      overlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      overlay.classList.remove('show');
+      overlay.setAttribute('aria-hidden', 'true');
+      activeRow = null;
+    }
+
+    function setBadgeClass(badge, statusVal) {
+      badge.classList.remove('kpi-pending','kpi-in-progress','kpi-overdue','kpi-under-review','kpi-completed');
+
+      if (statusVal === 'Pending') badge.classList.add('kpi-pending');
+      else if (statusVal === 'In Progress') badge.classList.add('kpi-in-progress');
+      else if (statusVal === 'Overdue') badge.classList.add('kpi-overdue');
+      else if (statusVal === 'Under Review') badge.classList.add('kpi-under-review');
+      else if (statusVal === 'Completed') badge.classList.add('kpi-completed');
+
+      badge.textContent = statusVal;
+    }
+
+    function applyToRow(mode) {
+      if (!activeRow) return;
+
+      const cells = activeRow.querySelectorAll('td');
+      const badge = activeRow.querySelector('.kpi-badge');
+
+      // Update score column
+      const scoreVal = inpScore.value ? `${inpScore.value}%` : '–';
+      cells[4].textContent = scoreVal;
+
+      // Save Draft -> force Under Review (common UX)
+      const statusVal = (mode === 'draft') ? 'Under Review' : selStatus.value;
+
+      setBadgeClass(badge, statusVal);
+      closeModal();
+    }
+
+    // Bind Review buttons
+    document.querySelectorAll('.kpi-btn-review').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const row = btn.closest('tr');
+        if (row) openModal(row);
+      });
+    });
+
+    // Close interactions
+    closeBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay.classList.contains('show')) closeModal();
+    });
+
+    // Footer buttons
+    btnSave.addEventListener('click', () => applyToRow('draft'));
+    btnSubmit.addEventListener('click', () => applyToRow('submit'));
+  })();
+  </script>
 
 </body>
 </html>

@@ -90,19 +90,6 @@
     </main>
   </div>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const groups = document.querySelectorAll('.sidebar-group');
-      groups.forEach(group => {
-        const toggle = group.querySelector('.sidebar-toggle');
-        if (!toggle) return;
-        toggle.addEventListener('click', function (e) {
-          e.preventDefault();
-          groups.forEach(g => { if (g !== group) g.classList.remove('open'); });
-          group.classList.toggle('open');
-        });
-      });
-    });
-  </script>
+  
 </body>
 </html>

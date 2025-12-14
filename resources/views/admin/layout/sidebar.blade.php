@@ -127,25 +127,28 @@
 </aside>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+(function () {
+  // prevent double-binding (this is the key fix)
+  if (window.__HRMS_SIDEBAR_INIT__) return;
+  window.__HRMS_SIDEBAR_INIT__ = true;
+
+  document.addEventListener("click", function (e) {
+    const toggle = e.target.closest(".sidebar-toggle");
+    if (!toggle) return;
+
+    e.preventDefault();
+
+    const group = toggle.closest(".sidebar-group");
+    if (!group) return;
 
     const groups = document.querySelectorAll(".sidebar-group");
 
-    groups.forEach(group => {
-        const toggle = group.querySelector(".sidebar-toggle");
-
-        if (toggle) {
-            toggle.addEventListener("click", function(e) {
-                e.preventDefault();
-
-                groups.forEach(g => {
-                    if (g !== group) g.classList.remove("open");
-                });
-
-                group.classList.toggle("open");
-            });
-        }
+    groups.forEach(g => {
+      if (g !== group) g.classList.remove("open");
     });
 
-});
+    group.classList.toggle("open");
+  });
+})();
 </script>
+

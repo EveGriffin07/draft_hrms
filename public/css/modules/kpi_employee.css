@@ -172,3 +172,116 @@
         flex-direction: column;
     }
 }
+
+/* ==============================
+   KPI REVIEW MODAL (UI-only)
+============================== */
+.kpi-modal-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 9999;
+}
+
+.kpi-modal-overlay.show{ display: flex; }
+
+.kpi-modal{
+  width: 100%;
+  max-width: 760px;
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 16px 50px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+}
+
+.kpi-modal-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.kpi-modal-header h3{
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.kpi-modal-header p{
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.kpi-modal-close{
+  border: none;
+  background: #f3f4f6;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#111827;
+}
+.kpi-modal-close:hover{ background:#e5e7eb; }
+
+.kpi-modal-body{
+  padding: 18px 20px 8px;
+}
+
+.kpi-meta-grid{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kpi-meta-item{
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background:#ffffff;
+}
+
+.kpi-meta-item .label{
+  display:block;
+  font-size: 12px;
+  color:#6b7280;
+  margin-bottom: 6px;
+}
+.kpi-meta-item .value{
+  font-size: 13px;
+  font-weight: 600;
+  color:#111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kpi-modal-footer{
+  padding: 14px 20px 18px;
+  border-top: 1px solid #e5e7eb;
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+@media (max-width: 640px){
+  .kpi-meta-grid{ grid-template-columns: 1fr; }
+}
+
+/* Extra KPI badge states (optional but useful) */
+.kpi-under-review { background:#e0f2fe; color:#0369a1; }
+.kpi-completed { background:#dcfce7; color:#166534; }
+

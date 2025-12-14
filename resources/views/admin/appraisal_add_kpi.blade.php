@@ -18,8 +18,7 @@
 
   <div class="container">
     
-  @include('admin.layout.sidebar')
-
+    @include('admin.layout.sidebar')
 
     <main>
       <div class="breadcrumb">Home > Appraisal > Add KPI Goals</div>
@@ -40,6 +39,7 @@
             <textarea id="kpiDescription" name="kpiDescription" rows="4" placeholder="Describe the KPI objectives and expected outcomes"></textarea>
           </div>
 
+          {{-- ASSIGNMENT TYPE --}}
           <div class="form-group">
             <label for="assignedTo">Assigned To <span>*</span></label>
             <select id="assignedTo" name="assignedTo" required>
@@ -49,15 +49,28 @@
             </select>
           </div>
 
-          <div class="form-group">
+          {{-- DEPARTMENT KPI TARGET --}}
+          <div class="form-group" id="departmentGroup">
             <label for="department">Department <span>*</span></label>
-            <select id="department" name="department" required>
+            <select id="department" name="department">
               <option value="" disabled selected>Select Department</option>
               <option value="Human Resources">Human Resources</option>
               <option value="Finance">Finance</option>
               <option value="IT">Information Technology</option>
               <option value="Sales">Sales</option>
               <option value="Marketing">Marketing</option>
+            </select>
+          </div>
+
+          {{-- EMPLOYEE KPI TARGET (shown when "Specific Employee" is selected) --}}
+          <div class="form-group" id="employeeGroup" style="display:none;">
+            <label for="employee">Employee <span>*</span></label>
+            <select id="employee" name="employee">
+              <option value="" disabled selected>Select Employee</option>
+              {{-- Static examples for UI only, can be replaced with dynamic data later --}}
+              <option value="EMP0021">John Lim (IT)</option>
+              <option value="EMP0134">Nur Aisyah (Finance)</option>
+              <option value="EMP0099">Zainal Abidin (Human Resources)</option>
             </select>
           </div>
 
@@ -86,14 +99,15 @@
             </div>
           </div>
 
-          <div class="form-group full-width">
-            <label for="remarks">Remarks</label>
-            <textarea id="remarks" name="remarks" rows="3" placeholder="Additional notes or references for this KPI"></textarea>
-          </div>
+          
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save KPI Goal</button>
-            <a href="{{ route('admin.appraisal') }}" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Back to Appraisal</a>
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-floppy-disk"></i> Save KPI Goal
+            </button>
+            <a href="{{ route('admin.appraisal') }}" class="btn btn-secondary">
+              <i class="fa-solid fa-arrow-left"></i> Back to Appraisal
+            </a>
           </div>
         </form>
       </div>
@@ -104,16 +118,40 @@
 
   <script>
   document.addEventListener('DOMContentLoaded', function () {
-    const groups = document.querySelectorAll('.sidebar-group');
-    groups.forEach(group => {
-      const toggle = group.querySelector('.sidebar-toggle');
-      if (!toggle) return;
-      toggle.addEventListener('click', function (e) {
-        e.preventDefault();
-        groups.forEach(g => { if (g !== group) g.classList.remove('open'); });
-        group.classList.toggle('open');
-      });
-    });
+    // Assigned To toggle: Department vs Specific Employee
+    const assignedTo = document.getElementById('assignedTo');
+    const departmentGroup = document.getElementById('departmentGroup');
+    const employeeGroup = document.getElementById('employeeGroup');
+    const departmentSelect = document.getElementById('department');
+    const employeeSelect = document.getElementById('employee');
+
+    function toggleAssignFields() {
+      if (assignedTo.value === 'Employee') {
+        // KPI for specific employee
+        employeeGroup.style.display = 'block';
+        departmentGroup.style.display = 'none';
+
+        employeeSelect.required = true;
+        departmentSelect.required = false;
+      } else if (assignedTo.value === 'Department') {
+        // KPI for department
+        departmentGroup.style.display = 'block';
+        employeeGroup.style.display = 'none';
+
+        departmentSelect.required = true;
+        employeeSelect.required = false;
+      } else {
+        // Nothing selected yet
+        departmentGroup.style.display = 'none';
+        employeeGroup.style.display = 'none';
+
+        departmentSelect.required = false;
+        employeeSelect.required = false;
+      }
+    }
+
+    assignedTo.addEventListener('change', toggleAssignFields);
+    toggleAssignFields(); // run on page load
   });
   </script>
 </body>

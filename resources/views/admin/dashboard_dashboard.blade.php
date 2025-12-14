@@ -170,8 +170,25 @@
 
         </div>
 
-        <!-- RIGHT SIDE: announcements + activity + quick actions -->
+        <!-- RIGHT SIDE: announcements + activity -->
         <div class="dashboard-main-right">
+
+          <!-- Upcoming Interviews -->
+          <div class="panel announcement-widget">
+            <div class="panel-header">
+              <h3><i class="fa-solid fa-calendar-check"></i> Upcoming Interviews</h3>
+            </div>
+            <ul class="announcement-list">
+              <li>
+                <div class="announcement-title">Software Engineer – Ali Bin Abu</div>
+                <div class="announcement-meta">12 Dec 2025 • 10:00 AM • Online</div>
+              </li>
+              <li>
+                <div class="announcement-title">HR Assistant – Siti Binti Ahmad</div>
+                <div class="announcement-meta">13 Dec 2025 • 2:30 PM • Office</div>
+              </li>
+            </ul>
+          </div>
 
           <!-- Announcements -->
           <div class="panel announcement-widget">
@@ -193,31 +210,6 @@
               </li>
             </ul>
             <a href="{{ url('/admin/dashboard/announcement') }}" class="module-link">View All Announcements</a>
-          </div>
-
-          <!-- Quick actions -->
-          <div class="panel quick-actions">
-            <div class="panel-header">
-              <h3><i class="fa-solid fa-bolt"></i> Quick Actions</h3>
-            </div>
-            <div class="quick-actions-grid">
-              <button class="quick-btn">
-                <i class="fa-solid fa-plus"></i>
-                <span>Add Job Posting</span>
-              </button>
-              <button class="quick-btn">
-                <i class="fa-solid fa-bullhorn"></i>
-                <span>Create Announcement</span>
-              </button>
-              <button class="quick-btn">
-                <i class="fa-solid fa-user-plus"></i>
-                <span>Add New Employee</span>
-              </button>
-              <button class="quick-btn">
-                <i class="fa-solid fa-clipboard-check"></i>
-                <span>Start Review</span>
-              </button>
-            </div>
           </div>
 
         </div>

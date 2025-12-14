@@ -38,43 +38,68 @@
       </div>
 
       <div class="training-list">
-        <h3>All Training Programs</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>Program Title</th>
-              <th>Trainer</th>
-              <th>Department</th>
-              <th>Start Date</th>
-              <th>End Date</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Leadership Workshop</td><td>John Tan</td><td>HR</td><td>2025-11-01</td><td>2025-11-05</td><td>Completed</td></tr>
-            <tr><td>System Security</td><td>Aisha Lim</td><td>IT</td><td>2025-11-10</td><td>2025-11-12</td><td>Ongoing</td></tr>
-            <tr><td>Sales Techniques</td><td>Michael Ong</td><td>Sales</td><td>2025-12-01</td><td>2025-12-03</td><td>Upcoming</td></tr>
-          </tbody>
-        </table>
-      </div>
+  <h3>All Training Programs</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Program Title</th>
+        <th>Trainer</th>
+        <th>Department</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Leadership Workshop</td>
+        <td>John Tan</td>
+        <td>HR</td>
+        <td>2025-11-01</td>
+        <td>2025-11-05</td>
+        <td>Completed</td>
+        <td>
+          <a href="{{ route('admin.training.show') }}" class="btn btn-primary">
+            View Details
+          </a>
+        </td>
+      </tr>
+      <tr>
+        <td>System Security</td>
+        <td>Aisha Lim</td>
+        <td>IT</td>
+        <td>2025-11-10</td>
+        <td>2025-11-12</td>
+        <td>Ongoing</td>
+        <td>
+          <a href="{{ route('admin.training.show') }}" class="btn btn-primary">
+            View Details
+          </a>
+        </td>
+      </tr>
+      <tr>
+        <td>Sales Techniques</td>
+        <td>Michael Ong</td>
+        <td>Sales</td>
+        <td>2025-12-01</td>
+        <td>2025-12-03</td>
+        <td>Upcoming</td>
+        <td>
+          <a href="{{ route('admin.training.show') }}" class="btn btn-primary">
+            View Details
+          </a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 
       <footer>© 2025 Web-Based HRMS. All Rights Reserved.</footer>
     </main>
   </div>
 
-  <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const groups = document.querySelectorAll('.sidebar-group');
-    groups.forEach(group => {
-      const toggle = group.querySelector('.sidebar-toggle');
-      if (!toggle) return;
-      toggle.addEventListener('click', function (e) {
-        e.preventDefault();
-        groups.forEach(g => { if (g !== group) g.classList.remove('open'); });
-        group.classList.toggle('open');
-      });
-    });
-  });
-  </script>
+ 
 </body>
 </html>
